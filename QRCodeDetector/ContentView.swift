@@ -9,14 +9,17 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var isScanning: Bool = false
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Button("Scan") {
+                isScanning = true
+            }
+            .buttonStyle(.borderedProminent)
         }
-        .padding()
+        .sheet(isPresented: $isScanning) {
+            ScanningView()
+        }
     }
 }
 
